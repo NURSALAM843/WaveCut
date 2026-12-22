@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #F5F2EB;
+  --foreground: #17191E;
+  --card: #FFFFFF;
+  --card-foreground: #17191E;
+  --deck: #EAE6DC;
+  --muted: #ECE8DF;
+  --muted-foreground: #474C59;
+  --subtle-foreground: #5C6270;
+  --border: #D8D3C8;
+  --input: #6F7584;
+  --primary: #B45309;
+  --primary-hover: #92400E;
+  --primary-foreground: #FFFFFF;
+  --accent-text: #8C3B03;
+  --accent-soft: #FDEFD7;
+  --ring: #B45309;
+  --error-bg: #FEF2F2;
+  --error-text: #991B1B;
+  --error-border: #FCA5A5;
+  --success-bg: #ECFDF5;
+  --success-text: #065F46;
+  --success-border: #6EE7B7;
+  --warning-bg: #FFFBEB;
+  --warning-text: #92400E;
+  --warning-border: #FCD34D;
+  --wave-base: #7E8391;
+  --wave-progress: #B45309;
+  --wave-region: rgba(180, 83, 9, 0.22);
+  --wave-handle: #8C3B03;
+}
+
+.dark {
+  --background: #111215;
+  --foreground: #F3F4F6;
+  --card: #17191E;
+  --card-foreground: #F3F4F6;
+  --deck: #0B0D10;
+  --muted: #22252D;
+  --muted-foreground: #A9B0BE;
+  --subtle-foreground: #949CA9;
+  --border: #2D323E;
+  --input: #61697B;
+  --primary: #E88D2A;
+  --primary-hover: #F5A54A;
+  --primary-foreground: #111215;
+  --accent-text: #F5A54A;
+  --accent-soft: rgba(232, 141, 42, 0.16);
+  --ring: #E88D2A;
+  --error-bg: #3B1518;
+  --error-text: #FECACA;
+  --error-border: #991B1B;
+  --success-bg: #0D2D22;
+  --success-text: #A7F3D0;
+  --success-border: #059669;
+  --warning-bg: #33220A;
+  --warning-text: #FDE68A;
+  --warning-border: #B45309;
+  --wave-base: #586073;
+  --wave-progress: #E88D2A;
+  --wave-region: rgba(232, 141, 42, 0.22);
+  --wave-handle: #F5A54A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-deck: var(--deck);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --color-error-bg: var(--error-bg);
+  --color-error-text: var(--error-text);
+  --color-error-border: var(--error-border);
+  --color-success-bg: var(--success-bg);
+  --color-success-text: var(--success-text);
+  --color-success-border: var(--success-border);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-text: var(--warning-text);
+  --color-warning-border: var(--warning-border);
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href],
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Selective elevation reserved for the focal waveform console and sticky export bay */
+.studio-chassis {
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.45);
+}
+
+/* Signature copper hairline reserved for the single focal console on each page */
+.studio-faceplate {
+  border-top: 2px solid var(--primary);
+}
+
+:root:not(.dark) .studio-chassis {
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.85) inset, 0 12px 28px -18px rgba(23, 25, 30, 0.16);
+}
+
+/* Recessed waveform bay and code preview surface */
+.studio-deck {
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.5) inset;
+}
+
+:root:not(.dark) .studio-deck {
+  box-shadow: 0 2px 8px -5px rgba(23, 25, 30, 0.22) inset;
+}
+
+/* WaveSurfer trim region handle affordance */
+::part(region-handle) {
+  width: 7px !important;
+  background-color: var(--wave-handle) !important;
+  border-radius: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
